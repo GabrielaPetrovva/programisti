@@ -214,12 +214,12 @@ const curriculum = {
             description: 'Теория: 54, Практика: 72',
             category: 'specific-professional'
         },
-        'Основи на математиката за интелигентни системи': {
-            description: 'Теория: 36, Практика: 36',
-            category: 'specific-professional'
-        },
         'Генеративен изкуствен интелект': {
             description: 'Теория: 18, Практика: 36',
+            category: 'specific-professional'
+        },    
+        'Основи на математиката за интелигентни системи': {
+            description: 'Теория: 36, Практика: 36',
             category: 'specific-professional'
         },
         'Чужд език по професията': {

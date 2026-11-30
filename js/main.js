@@ -4,10 +4,10 @@
 function toggleMenu() {
     const navMenu = document.querySelector('nav ul');
     const navToggle = document.querySelector('.nav-toggle');
-    
+
     navMenu.classList.toggle('active');
     navToggle.classList.toggle('active');
-    
+
     // Добавяме "уау" ефект - анимация на меню елементите
     const menuItems = document.querySelectorAll('nav ul li');
     menuItems.forEach((item, index) => {
@@ -28,19 +28,19 @@ function toggleMenu() {
 function initActiveNavLinks() {
     // Вземаме текущия URL
     const currentUrl = window.location.pathname;
-    
+
     // Намираме всички линкове в навигацията
     const navLinks = document.querySelectorAll('nav a');
-    
+
     // Проверяваме всеки линк
     navLinks.forEach(link => {
         // Вземаме href атрибута
         const linkPath = link.getAttribute('href');
-        
+
         // Ако пътят на линка съвпада с текущия URL, добавяме активен клас
         if (currentUrl.endsWith(linkPath)) {
             link.classList.add('active');
-            
+
             // Ако линкът е в dropdown меню, активираме и родителския линк
             const parentLi = link.closest('li').parentElement;
             if (parentLi && parentLi.tagName === 'UL') {
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Ако страницата използва компоненти, навигацията ще се инициализира от common.js
     if (!document.getElementById('header-container')) {
         initActiveNavLinks();
-        
+
         // Добавяме обработчик на събитие за бутона за мобилно меню
         const navToggle = document.querySelector('.nav-toggle');
         if (navToggle) {
@@ -68,22 +68,26 @@ document.addEventListener('DOMContentLoaded', function() {
                 toggleMenu();
             });
         }
-        
+
         // Функционалност за dropdown меню в главната страница
         const dropdownToggles = document.querySelectorAll('.dropdown-toggle, nav ul li a[href="#program"]');
         dropdownToggles.forEach(dropdownToggle => {
             const parentLi = dropdownToggle.parentElement;
-            
+
             dropdownToggle.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
+                // Първо затваряме всички други отворени dropdown менюта
+                document.querySelectorAll('nav .dropdown.open').forEach(other => {
+                    if (other !== parentLi) other.classList.remove('open');
+                });
                 parentLi.classList.toggle('open');
-                
+
                 // Важно! Предотвратяваме затварянето на цялото мобилно меню при клик върху dropdown
                 e.stopImmediatePropagation();
             });
         });
-        
+
         // Автоматично затваряне на менюто при избор на линк извън dropdown
         document.querySelectorAll('nav ul li a').forEach(link => {
             if (!link.classList.contains('dropdown-toggle') && !link.closest('.dropdown-menu')) {
@@ -97,3 +101,23 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+// Затваряне на dropdown менюто при клик извън него или при Escape
+if (!window.__dropdownOutsideCloseBound) {
+    window.__dropdownOutsideCloseBound = true;
+
+    const closeOpenDropdowns = (except) => {
+        document.querySelectorAll('nav .dropdown.open').forEach(dropdown => {
+            if (dropdown !== except) dropdown.classList.remove('open');
+        });
+    };
+
+    document.addEventListener('click', function(e) {
+        // Ако кликът е вътре в dropdown, оставяме само него отворен
+        closeOpenDropdowns(e.target.closest('nav .dropdown'));
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeOpenDropdowns();
+    });
+}

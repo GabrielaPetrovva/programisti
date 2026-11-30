@@ -71,7 +71,7 @@
     }
 }
 
-.section h1 { 
+.section h1 {
 font-size: 36px;
 margin-bottom: 40px;
 color: #ffffff;
@@ -203,7 +203,7 @@ animation-fill-mode: forwards; /* Запазва крайното състоян
 @media (max-width: 768px) {
 
 
-    .section h1 { 
+    .section h1 {
         font-size: 115%;
         white-space:unset;
         animation: typing 0.1s steps(1, end), blink 0.2s step-end infinite;
@@ -221,7 +221,7 @@ animation-fill-mode: forwards; /* Запазва крайното състоян
     }
     .banner p{
         font-size: 105%;
-    } 
+    }
     .popup {
         padding: 5%;
         width: 90%;
@@ -238,5 +238,199 @@ animation-fill-mode: forwards; /* Запазва крайното състоян
 
     .banner button {
         font-size: 1.5rem;
+    }
+}
+
+
+/* =================================================
+   КАКВО НОВО ПРИ НАС
+   Стъклен панел като секцията „При нас ще се научите...“,
+   с преливаща линия отгоре, за да се отдели от съседните секции.
+   ================================================= */
+.latest-section {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 80px 0;
+    padding: 55px 30px 45px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Преливаща линия над секцията */
+.latest-section::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(500px, 70%);
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, #A855F7, #4fe6e1, transparent);
+}
+
+.latest-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4fe6e1;
+    margin-bottom: 10px;
+}
+
+.latest-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin: 0;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.latest-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 12px 0 35px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Картите остават центрирани и не се разтягат прекалено на широки екрани */
+.latest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.latest-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(8, 5, 35, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.latest-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(168, 85, 247, 0.7);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), 0 0 22px rgba(168, 85, 247, 0.35);
+}
+
+.latest-media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.latest-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* За лога – показваме цялото изображение, без да се реже */
+.latest-media-contain {
+    background: rgba(8, 5, 35, 0.6);
+}
+
+.latest-media-contain img {
+    object-fit: contain;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.latest-card:hover .latest-media img {
+    transform: scale(1.06);
+}
+
+.latest-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 16px 18px 18px;
+}
+
+.latest-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4fe6e1;
+    margin-bottom: 8px;
+}
+
+.latest-body h3 {
+    font-size: 1.25rem;
+    margin: 0 0 8px;
+}
+
+.latest-body p {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 0 14px;
+    flex-grow: 1;
+}
+
+.latest-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: bold;
+    color: #c084fc;
+}
+
+.latest-more i {
+    transition: transform 0.3s ease;
+}
+
+.latest-card:hover .latest-more i {
+    transform: translateX(5px);
+}
+
+@media (max-width: 992px) {
+    .latest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .latest-section {
+        margin: 50px 0;
+        padding: 40px 15px 30px;
+    }
+
+    .latest-title {
+        font-size: 1.5rem;
+    }
+
+    .latest-subtitle {
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+
+    .latest-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 }

@@ -48,7 +48,52 @@
             </div>
         </div>
     </section>
-    
+
+    <!-- ================= КАКВО НОВО ПРИ НАС ================= -->
+    <section class="latest-section" aria-labelledby="latest-title">
+        <span class="latest-eyebrow"><i class="fa-solid fa-bolt"></i> Актуално</span>
+        <h2 class="latest-title" id="latest-title">Какво ново при нас?</h2>
+        <p class="latest-subtitle">Най-новите проекти, игри и събития на паралелката.</p>
+
+        <div class="latest-grid">
+            <a href="html/games.html" class="latest-card">
+                <div class="latest-media latest-media-contain">
+                    <img src="images/logo-p4g.png" alt="P4G – Prompt for Game" loading="lazy">
+                </div>
+                <div class="latest-body">
+                    <span class="latest-tag"><i class="fa-solid fa-gamepad"></i> Web игри</span>
+                    <h3>Игрите от P4G</h3>
+                    <p>Само за 120 минути учениците създадоха собствени web игри. Изпробвайте ги директно в браузъра.</p>
+                    <span class="latest-more">Към игрите <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="html/projects.html" class="latest-card">
+                <div class="latest-media">
+                    <img src="images/zeno.jpg" alt="Zeno – Хуманоиден AI асистент" loading="lazy">
+                </div>
+                <div class="latest-body">
+                    <span class="latest-tag"><i class="fa-solid fa-folder-open"></i> Проекти</span>
+                    <h3>Zeno – Хуманоиден AI асистент</h3>
+                    <p>Хуманоиден робот с анимирани очи, който разбира въпроси и отговаря с глас на български език.</p>
+                    <span class="latest-more">Към проектите <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="html/extracurricular.html" class="latest-card">
+                <div class="latest-media">
+                    <img src="images/AI.png" alt="Клуб „Генерация AI“" loading="lazy">
+                </div>
+                <div class="latest-body">
+                    <span class="latest-tag"><i class="fa-solid fa-users"></i> Извънкласни</span>
+                    <h3>Клуб „Генерация AI“</h3>
+                    <p>Генеративни модели, чатботове и инструменти за мултимедия – изкуственият интелект в практиката.</p>
+                    <span class="latest-more">Към дейностите <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+        </div>
+    </section>
+
     <div class="slider-container">
         <br>
         <h2 class="slider-title">Нашите ученици споделят</h2>
@@ -56,7 +101,7 @@
             <button class="nav-button prev-button">
                 <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"></path></svg>
             </button>
-            
+
             <div class="slider-content">
                 <div class="slides" id="slides"></div>
             </div>
@@ -71,7 +116,7 @@
     <section class="banner">
         <h2>Започни кариерата си в програмирането още като ученик!</h2>
         <p>Нашата цел е да вдъхновим младите умове да преминат от консуматори на технологии към нейни създатели.</p>
-        
+
         <a href="html\bal.html">
             <button>Изчисли своя бал</button>
         </a>
@@ -93,13 +138,13 @@
         // Функционалност за dropdown меню в index.html
         const dropdownParent = document.querySelector('nav ul li:nth-child(3)');
         const dropdownToggle = dropdownParent.querySelector('a');
-        
+
         if (dropdownToggle && dropdownParent) {
             dropdownToggle.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
                 dropdownParent.classList.toggle('open');
-                
+
                 // Предотвратява затварянето на мобилното меню при клик върху dropdown
                 e.stopImmediatePropagation();
             });

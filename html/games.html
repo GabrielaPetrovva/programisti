@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web игри - СУ "Йордан Йовков"</title>
+    <meta name="description" content="Web игри, създадени от ученици от СУ „Йордан Йовков“ по време на състезанието P4G – Prompt for Game с времетраене 120 минути.">
+    <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/social.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <link rel="stylesheet" href="../css/scrollBar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Контейнер за хедъра -->
+    <div id="header-container"></div>
+
+    <main class="games-page">
+
+        <!-- ================= HERO ================= -->
+        <section class="games-hero">
+            <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+            <div class="hero-inner">
+                <div class="hero-grid">
+                    <!-- Лява колона: заглавие и описание -->
+                    <div class="hero-text">
+                        <span class="hero-eyebrow"><i class="fa-solid fa-code"></i> Състезание по web програмиране</span>
+                        <h1 class="hero-title">Web <span class="gradient-text">игри</span></h1>
+                        <p class="hero-description">
+                            Само за 120 минути учениците превърнаха собствени идеи в работещи игри –
+                            доказателство за креативност, бързо мислене и солидни умения по програмиране. Изпробвайте ги сами.
+                        </p>
+                        <a href="#games" class="hero-cta">
+                            Към игрите <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                    </div>
+
+                    <!-- Дясна колона: логото на състезанието -->
+                    <div class="hero-logo">
+                        <div class="hero-logo-float">
+                            <img src="../images/logo-p4g.png" alt="P4G – Prompt for Game" width="640" height="640">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= КЛАСИРАНЕ ================= -->
+        <section class="ranking-section" id="ranking" aria-labelledby="ranking-title">
+            <div class="ranking-inner">
+                <div class="section-head section-head-center">
+                    <span class="section-eyebrow">Победители</span>
+                    <h2 class="section-title" id="ranking-title">Класиране</h2>
+                    <p class="section-subtitle">Тримата победители са ученици от <strong>XII А клас</strong>.</p>
+                </div>
+
+                <div class="podium-stage">
+                    <div class="podium" id="podium"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ИГРИ ================= -->
+        <section class="games-section" id="games">
+            <div class="games-section-inner">
+                <div class="section-head">
+                    <div>
+                        <span class="section-eyebrow">Галерия</span>
+                        <h2 class="section-title">Игрите от състезанието</h2>
+                    </div>
+                </div>
+
+                <div class="games-grid" id="games-container"></div>
+
+                <!-- Очаквайте още игри -->
+                <div class="games-coming-soon">
+                    <i class="fa-solid fa-gamepad coming-soon-icon" aria-hidden="true"></i>
+                    <p class="coming-soon-text">
+                        Очаквайте още игри скоро<span class="coming-soon-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Контейнер за футъра -->
+    <div id="footer-container"></div>
+
+    <script src="../js/common.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/effects.js" defer></script>
+    <script src="../js/games.js" defer></script>
+</body>
+</html>
